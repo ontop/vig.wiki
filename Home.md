@@ -1,10 +1,19 @@
 # VIG (Virtual Instances Generator)
 
+VIG is a database instances generator. Currently it supports only __mysql__, but support to other RDBMS will be added in future.
+
 ## Download
 
-## Create Databases
+Clone the git repository through 
+
+~~~~~~~~~~~~~~~~~~~
+$ git clone https://github.com/ontop/vig.git
+~~~~~~~~~~~~~~~~~~~
 
 ## Set Up Unit Tests
+
+### Create the Databases
+
 ### Unit Tests Configuration File
 
 ## Build
