@@ -97,7 +97,7 @@ $ mysql --user="username" --host="address" --password="password" npdTarget < npd
 
 3) Set up the configuration files in vig-distribution/target/resources.
 
-4) Run, specifying the location of the __resources__ folder and the desired increment for the target database, e.g. an increment of 2 times
+4) Run, specifying the location of the __resources__ folder and the __desired increment__ for the target database, e.g. an increment of 2 times
 
 ~~~~~~~~
 $ cd vig-distribution/target
