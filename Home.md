@@ -80,24 +80,24 @@ or
 $ java -jar vig-distribution-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar --help-verbose
 ~~~~~~~~
 
-# Example of Build and Execution
+# Example of Build and Execution in 4 Steps
 
-1. Launch the build script from the vig directory:
+1) Launch the build script from the vig directory:
 
 ~~~~~~
 ./build.sh
 ~~~~~~
 
-2. Create the desired source and target databases, e.g.
+2) Create the desired source and target databases, e.g.
 
 ~~~~~
 $ mysql --user="username" --host="address" --password="password" npdSource < npd-data-dump.sql
 $ mysql --user="username" --host="address" --password="password" npdTarget < npd-data-dump.sql
 ~~~~~
 
-3. Set up the configuration files in vig-distribution/target/resources.
+3) Set up the configuration files in vig-distribution/target/resources.
 
-4. Run, specifying the location of the __resources__ folder and the desired increment for the target database, e.g. an increment of 2 times
+4) Run, specifying the location of the __resources__ folder and the desired increment for the target database, e.g. an increment of 2 times
 
 ~~~~~~~~
 $ cd vig-distribution/target
