@@ -42,8 +42,40 @@ DbPasswordSingleTests pwd
 The database **pumperNpd** is a copy of the database **npd** that is used by some (currently ignored) unit tests. 
 
 ## Build and JAR
+In order to build the project, simply run the following bash script.
 
+~~~~~~~
+$ ./build.sh
+~~~~~~~
+
+from the vig folder. The built jar can be then found in the vig-distribution/target/ folder.
 
 ## Launch
-### Set Up Configuration File
+
+Vig requires a few parameters in order to run correctly, e.g. the database name. These parameters can be given by modifying the configuration file **src/main/resources/configuration.conf**.
+
+~~~~~~
+JdbcConnector jdbc:mysql             # The only connector supported, at the moment
+DbUrlOriginal addr:port/sourceDbName # The address, port, and name of the source database
+DbUsernameOriginal userSrc           # The username for the access to the source database
+DbPasswordOriginal pwdSrc            # The password for the access to the source database
+DbUrlToPump addr:port/targetDbName   # The address, port, and name of the target database
+DbUsernameToPump userTgt             # The username for the access to the target database
+DbPasswordToPump pwdTgt              # The password for the access to the target database
+randomGen false                      # If true, then the generator will behave as a pure random generator
+obdaFile resources/npd-v2-ql_a.obda  # The location of the mapping file. 
+pumperType DB                        # At the moment, DB is the only value available for this option
+~~~~~~
 ### Command Options
+
+For a complete list of the vig command-line options, please refer to the help utility
+
+~~~~~~~~
+$ java -jar vig-distribution-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar --help
+~~~~~~~~
+
+or 
+
+~~~~~~~~
+$ java -jar vig-distribution-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar --help-verbose
+~~~~~~~~
