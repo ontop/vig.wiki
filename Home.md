@@ -80,7 +80,7 @@ or
 $ java -jar vig-distribution-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar --help-verbose
 ~~~~~~~~
 
-# Example of Build and Execution in 4 Steps
+# Example of Build and Execution
 
 1) Launch the build script from the vig directory:
 
