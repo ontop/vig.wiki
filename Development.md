@@ -1,8 +1,8 @@
-## Under Development
+### Currently Under Development
 
 * Support to ORACLE RDBMS
 
-## Planned
+### Planned
 
 * Complete support to MySql datatypes
 * Mappings-driven correlations analysis (it uses the .obda file)
