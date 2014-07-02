@@ -103,3 +103,7 @@ $ mysql --user="username" --host="address" --password="password" npdTarget < npd
 $ cd vig-distribution/target
 $ java -jar vig-distribution-0.1.0-SNAPSHOT-jar-with-dependencies.jar --res=resources --inc=2
 ~~~~~~~~
+
+## Coming Soon ...
+
+For a list of the new features currently under development, refer to [Development](Development) page.
