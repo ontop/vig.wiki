@@ -22,4 +22,4 @@
 * Multi-threading
 * Distribution Analysis
 * Full foreign key support
-* Generation with respect to disjointness OWL 2 QL assertions
+* Generation with respect to OWL 2 QL disjointness assertions
