@@ -1,3 +1,7 @@
+### Supported Datatypes
+
+[Supported datatypes](supportedDatatypes)
+
 ### Planned Features for Next Version (v 0.1.1)
 
 * Support to ORACLE RDBMS
