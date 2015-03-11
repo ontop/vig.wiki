@@ -1,6 +1,5 @@
 # VIG (Virtual Instances Generator) 
 ## Version 1.0.0
-### WARNING: Under Update Process.
 
 VIG is a database instances generator. It reads a schema and certain statistics from a source database (currently, the source must be a __mysql__ database) and produces csv files with artificial data satisfying the schema constraints and the collected statistics.
 
@@ -34,7 +33,7 @@ random-gen false                     # If true, then the generator will behave a
 obda-file resources/npd-v2-ql_a.obda # The location of the mapping file. 
 pumper-type DB                       # At the moment, DB is the only value available for this option
 ~~~~~~
-### Command Options
+### Command Line Options
 
 For a complete list of the vig command-line options, please refer to the help utility
 
