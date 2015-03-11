@@ -26,13 +26,13 @@ from the vig folder. The built jar can be then found in the vig-distribution/tar
 Vig requires a few parameters in order to run correctly, e.g. the database name. These parameters can be given by modifying the configuration file **src/main/resources/configuration.conf**.
 
 ~~~~~~
-JdbcConnector jdbc:mysql             # The only connector supported, at the moment
-DbUrlOriginal addr:port/sourceDbName # The address, port, and name of the source database
-DbUsernameOriginal userSrc           # The username for the access to the source database
-DbPasswordOriginal pwdSrc            # The password for the access to the source database
-randomGen false                      # If true, then the generator will behave as a pure random generator
-obdaFile resources/npd-v2-ql_a.obda  # The location of the mapping file. 
-pumperType DB                        # At the moment, DB is the only value available for this option
+jdbc-connector jdbc:mysql            # The only connector supported, at the moment
+database-url addr:port/sourceDbName  # The address, port, and name of the source database
+database-user userSrc                # The username for the access to the source database
+database-pwd pwdSrc                  # The password for the access to the source database
+random-gen false                     # If true, then the generator will behave as a pure random generator
+obda-file resources/npd-v2-ql_a.obda # The location of the mapping file. 
+pumper-type DB                       # At the moment, DB is the only value available for this option
 ~~~~~~
 ### Command Options
 
