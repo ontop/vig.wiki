@@ -1,5 +1,7 @@
 # VIG (Virtual Instances Generator) Version 0.0.1
 
+### This wiki refers to branch "version/0.0.1"
+
 VIG is a database instances generator. Currently it supports only __mysql__, but support to others RDBMSs will be added in future.
 
 ## Download
