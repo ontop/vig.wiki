@@ -1,6 +1,8 @@
-# VIG (Virtual Instances Generator)
+# VIG (Virtual Instances Generator) 
+## Version 1.0.0
+### WARNING: Under Update Process.
 
-VIG is a database instances generator. Currently it supports only __mysql__, but support to others RDBMSs will be added in future.
+VIG is a database instances generator. It reads a schema and certain statistics from a source database (currently, the source must be a __mysql__ database) and produces csv files with artificial data satisfying the schema constraints and the collected statistics.
 
 ## Download
 
@@ -28,11 +30,6 @@ JdbcConnector jdbc:mysql
 DbUrlOriginal host:port/npd
 DbUsernameOriginal user
 DbPasswordOriginal pwd
-DbUrlToPump host:port/pumperNpd
-DbUsernameToPump user
-DbPasswordToPump pwd
-randomGen false
-obdaFile src/main/resources/npd-v2-ql_a.obda
 pumperType DB
 DbUrlSingleTests host:port/pumperTest
 DbUrlUsernameSingleTests user
@@ -59,9 +56,6 @@ JdbcConnector jdbc:mysql             # The only connector supported, at the mome
 DbUrlOriginal addr:port/sourceDbName # The address, port, and name of the source database
 DbUsernameOriginal userSrc           # The username for the access to the source database
 DbPasswordOriginal pwdSrc            # The password for the access to the source database
-DbUrlToPump addr:port/targetDbName   # The address, port, and name of the target database
-DbUsernameToPump userTgt             # The username for the access to the target database
-DbPasswordToPump pwdTgt              # The password for the access to the target database
 randomGen false                      # If true, then the generator will behave as a pure random generator
 obdaFile resources/npd-v2-ql_a.obda  # The location of the mapping file. 
 pumperType DB                        # At the moment, DB is the only value available for this option
@@ -71,13 +65,13 @@ pumperType DB                        # At the moment, DB is the only value avail
 For a complete list of the vig command-line options, please refer to the help utility
 
 ~~~~~~~~
-$ java -jar vig-distribution-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar --help
+$ java -jar vig-distribution-1.0.0-jar-with-dependencies.jar --help
 ~~~~~~~~
 
 or 
 
 ~~~~~~~~
-$ java -jar vig-distribution-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar --help-verbose
+$ java -jar vig-distribution-1.0.0-jar-with-dependencies.jar --help-verbose
 ~~~~~~~~
 
 # Example of Build and Execution
@@ -88,16 +82,15 @@ $ java -jar vig-distribution-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar --help-ver
 ./build.sh
 ~~~~~~
 
-2) Create the desired source and target databases, e.g.
+2) Create the desired source database, e.g.
 
 ~~~~~
 $ mysql --user="username" --host="address" --password="password" npdSource < npd-data-dump.sql
-$ mysql --user="username" --host="address" --password="password" npdTarget < npd-data-dump.sql
 ~~~~~
 
 3) Set up the configuration files in vig-distribution/target/resources.
 
-4) Run, specifying the location of the __resources__ folder and the __desired increment__ for the target database, e.g. an increment of 2 times
+4) Run, specifying the location of the __resources__ folder and the __desired scaling factor__ for the target database, e.g. a scaling factor of two times
 
 ~~~~~~~~
 $ cd vig-distribution/target
