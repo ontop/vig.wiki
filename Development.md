@@ -1,4 +1,4 @@
-### Warning: This page is outdated. It will be updated in the next few days.
+### Warning: This page is currently being updated.
 
 ### Supported Datatypes
 
