@@ -63,11 +63,11 @@ $ mysql --user="username" --host="address" --password="password" npdSource < npd
 
 3) Set up the configuration files in vig-distribution/target/resources.
 
-4) Run, specifying the location of the __resources__ folder and the __desired scaling factor__ for the target database, e.g. a scaling factor of two times
+4) Run, specifying the location of the __resources__ folder and the __desired scaling factor__ for the target database, e.g. a scaling factor of two times---each table T in the schema will contain nRows(T)*2 rows, where nRows(T) is the number of rows in the source database.
 
 ~~~~~~~~
 $ cd vig-distribution/target
-$ java -jar vig-distribution-0.1.0-SNAPSHOT-jar-with-dependencies.jar --res=resources --inc=2
+$ java -jar vig-distribution-0.1.0-SNAPSHOT-jar-with-dependencies.jar --res=resources --scale=2
 ~~~~~~~~
 
 ## Coming Soon ...
