@@ -31,7 +31,7 @@ database-user userSrc                # The username for the access to the source
 database-pwd pwdSrc                  # The password for the access to the source database
 random-gen false                     # If true, then the generator will behave as a pure random generator
 obda-file resources/npd-v2-ql_a.obda # The location of the mapping file. 
-pumper-type ODBA                       # DB or OBDA. OBDA mode reads also statistics from the mappings.
+pumper-type ODBA                     # DB or OBDA. OBDA mode reads also statistics from the mappings.
 ~~~~~~
 ### Command Line Options
 
