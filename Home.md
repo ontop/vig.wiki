@@ -1,5 +1,5 @@
 # VIG (Virtual Instances Generator) 
-## Version 1.0.0
+## Current Version: 1.1.0
 
 VIG is a database instances generator. It reads a schema and certain statistics from a source database (currently, the source must be a __mysql__ database) and produces csv files with artificial data satisfying the schema constraints and the collected statistics.
 
