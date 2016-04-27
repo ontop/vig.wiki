@@ -1,4 +1,4 @@
-# Types currently supported by VIG
+# Types supported by VIG v1.7.0 
 
 ## mysql
 
@@ -11,8 +11,3 @@
 * longtext
 * datetime
 * date
-* point
-* linestring
-* multilinestring
-* polygon
-* multipolygon
