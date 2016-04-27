@@ -18,3 +18,8 @@
 
 * Improved Mappings-driven correlations analysis (it uses the .obda file)
 * Limited Support for generation with respect to OWL 2 QL disjointness assertions
+
+### Implemented (v1.0.0)
+
+* Generation based on cyclic group modulo prime number
+* Bugfixes
