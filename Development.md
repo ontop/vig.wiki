@@ -1,5 +1,3 @@
-### Warning: This page is currently being updated.
-
 ### Supported Datatypes
 
 [Supported datatypes](supportedDatatypes)
