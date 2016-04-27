@@ -4,11 +4,17 @@
 
 [Supported datatypes](supportedDatatypes)
 
-### Planned (v1.1.0)
+### Planned (v2.0.0)
 
-* Complete support to MySql datatypes
+* Distributions
+* Multi-attribute foreign keys
+
+### Implemented (v1.7.0)
+
+* Support for Fixed Domain Columns
+* Reduced RAM usage
+
+### Implemented (v1.1.0)
+
 * Improved Mappings-driven correlations analysis (it uses the .obda file)
-* Manual mode (without learning)
-* Multi-threading
-* Distribution Analysis
-* Generation with respect to OWL 2 QL disjointness assertions
+* Limited Support for generation with respect to OWL 2 QL disjointness assertions
