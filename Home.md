@@ -1,5 +1,5 @@
 # VIG (Virtual Instances Generator) 
-## Current Version: 1.1.0
+## Current Version: 1.7.0
 
 VIG is a database instances generator. It reads a schema and certain statistics from a source database (currently, the source must be a __mysql__ database) and produces csv files with artificial data satisfying the schema constraints and the collected statistics.
 
@@ -32,19 +32,20 @@ database-pwd pwdSrc                  # The password for the access to the source
 random-gen false                     # If true, then the generator will behave as a pure random generator
 obda-file resources/npd-v2-ql_a.obda # The location of the mapping file. 
 pumper-type ODBA                     # DB or OBDA. OBDA mode reads also statistics from the mappings.
+fixed table1.col1 table2.col2 etc.   # Manually specified fixed-domain columns
 ~~~~~~
 ### Command Line Options
 
 For a complete list of the vig command-line options, please refer to the help utility
 
 ~~~~~~~~
-$ java -jar vig-distribution-1.0.0-jar-with-dependencies.jar --help
+$ java -jar vig-distribution-1.7.0-jar-with-dependencies.jar --help
 ~~~~~~~~
 
 or 
 
 ~~~~~~~~
-$ java -jar vig-distribution-1.0.0-jar-with-dependencies.jar --help-verbose
+$ java -jar vig-distribution-1.7.0-jar-with-dependencies.jar --help-verbose
 ~~~~~~~~
 
 # Example of Build and Execution
@@ -67,7 +68,7 @@ $ mysql --user="username" --host="address" --password="password" npdSource < npd
 
 ~~~~~~~~
 $ cd vig-distribution/target
-$ java -jar vig-distribution-1.0.0-jar-with-dependencies.jar --res=resources --scale=2
+$ java -jar vig-distribution-1.7.0-jar-with-dependencies.jar --res=resources --scale=2
 ~~~~~~~~
 
 ## Coming Soon ...
