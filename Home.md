@@ -25,17 +25,21 @@ from the vig folder. The built jar can be then found in the vig-distribution/tar
 Vig requires a few parameters in order to run correctly, e.g. the database name. These parameters can be given by modifying the configuration file **src/main/resources/configuration.conf**.
 
 ~~~~~~
-jdbc-connector jdbc:mysql            # The only connector supported, at the moment
-database-url addr:port/sourceDbName  # The address, port, and name of the source database
-database-user userSrc                # The username for the access to the source database
-database-pwd pwdSrc                  # The password for the access to the source database
-random-gen false                     # If true, then the generator will behave as a pure random generator
-obda-file resources/npd-v2-ql_a.obda # The location of the mapping file. 
-pumper-type ODBA                     # DB or OBDA. Since VIG 1.1, OBDA mode IS STRONGLY PREFERRED.
-                                     # The NPD Benchmark, v1.8.0 onwards, should be run in OBDA mode. 
-                                     # OBDA mode reads also statistics from the mappings, and 
-                                     # supports fixed-domain columns. 
-fixed table1.col1 table2.col2 etc.   # Manually specified fixed-domain columns
+jdbc-connector jdbc:mysql              # The only connector supported, at the moment
+database-url addr:port/sourceDbName    # The address, port, and name of the source database
+database-user userSrc                  # The username for the access to the source database
+database-pwd pwdSrc                    # The password for the access to the source database
+random-gen false                       # If true, then the generator will behave as a pure random generator
+obda-file resources/obda-file.obda   # The location of the mapping file. 
+pumper-type ODBA                       # DB or OBDA. Since VIG 1.1, OBDA mode IS STRONGLY PREFERRED.
+                                       # The NPD Benchmark, v1.8.0 onwards, should be run in OBDA mode. 
+                                       # OBDA mode reads also statistics from the mappings, and 
+                                       # supports fixed-domain columns. 
+fixed table1.col1 table2.col2 etc.     # Manually specified fixed-domain columns
+non-fixed table1.col1 table2.col2 etc. # Manually specified non fixed-domain columns. 
+                                       # Use field_production_yearly.prfNpdidInformationCarrier 
+                                       #     field_production_monthly.prfNpdidInformationCarrier
+                                       # for the NPD benchmark.
 ~~~~~~
 ### Command Line Options
 
