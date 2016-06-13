@@ -1,7 +1,10 @@
 # VIG (Virtual Instances Generator) 
 ## Current Version: 1.7.0
 
-VIG is a data scaler for OBDA benchmarks. It takes as input a relational schema, a source data instance for that schema (currently, the source must be a __mysql__ database), and a scale factor, and produces a scaled data instance that satisfies the schema constraints and the collected statistics. The produced data instance is in form of csv files that can be effectively imported into any RDBMS. If provided with a mappings file, it also analyzes the results for the queries in the mappings when evaluated over the source data instance so as to ensure certain properties in the RDF graph materialized by the mappings and the source instance, such as a particular case of disjoint classes. For more details refer to the wiki page [VIG Measures by Example](vig-measures-by-example).
+VIG is a data scaler for OBDA benchmarks. It takes as input a relational schema, a source data instance for that schema (currently, the source must be a __mysql__ database), and a scale factor, and produces a scaled data instance that satisfies the schema constraints and the collected statistics. The produced data instance is in form of csv files that can be effectively imported into any RDBMS. 
+
+
+What differentiates VIG from other data scalers, and makes it more suitable for the context of OBDA benchmarks, is its ability to process an input OBDA mappings file so as to analyze the results for the queries that can be potentially submitted to the underlying RDBMS system. This feature allows a series of benefits, like providing a (limited) support to disjoint classes, reproduce fixed-domain columns in the database, or avoid empty results for queries in the mappings in the produced data. For more details please refer to the wiki page [VIG Measures by Example](vig-measures-by-example).
 
 ## Download
 
