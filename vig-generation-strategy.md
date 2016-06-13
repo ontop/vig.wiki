@@ -42,7 +42,7 @@ Target: npdv:wellbore/{id} npdv:explorationWellboreForField npdv:field/{fid}.
 Source: SELECT id, fname FROM exploration_wellbores JOIN fields
 ~~~
 
-VIG is a __data scaler__, that is, it collects some statistics over a source data instance __D__ and produces a data instance __D'__ whose size is the size of __D__ scaled by `s` times and that complies with the statistics measured on __D__.
+VIG is a __data scaler__, that is, it automatically tunes its generation parameters to produce, starting from a source data instance __D__, a data instance __D'__ which is "similar" to __D__ but `s` times its size. Being the goal benchmarking, similarity is defined in terms of measures collected over __D__ which are commonly used by query optimizers in SQL planning. Moreover, OBDA-specific measures are considered to produce data of better quality and that is better suited for the OBDA context. We discuss here the similarity measures used by VIG, and how they are realized.
 
 ## Similarity Measures
 
@@ -52,7 +52,7 @@ The data produced by VIG will satisfy the schema dependencies (primary and forei
 
 ### Column-based Duplicates and NULL Ratios. 
 
-They respectively measure the ratio of duplicates and of nulls in a given column, and are common parameters for the cost estimation performed by query planners in databases. By default, VIG maintains them
+They respectively measure the ratio of duplicates and of nulls in a given column, and are common parameters for the cost estimation performed by query planners in databases (e.g., PostgreSQL). By default, VIG maintains them
 in the generated database to preserve the cost of joining columns in a key-foreign key relationship (e.g.,
 the join from the last mapping assertion in the mappings for NPD).
 
@@ -67,3 +67,20 @@ and marks the column `colName` as fixed domain. Notice that the automatic analys
 
 To generate values for a fixed-domain column, VIG reuses the values found in the original data instance so as
 to prevent empty answers for the SQL queries in the mappings. For instance, a value `suspended` must be generated for the column `state` in order to produce objects for the class `SuspendedWellbore`. 
+
+### Joinable Columns Analysis
+
+By analyzing the mapping file it is possible to deduce what columns can possibly be joined over the database instance. VIG does this by finding mappings constructing individual out of the same template. We show the concept through an example. 
+
+Consider the following SPARQL query:
+
+~~~
+SELECT ?s WHERE {?s a npdv:ExplorationWellbore; a Field}
+~~~
+
+Intuitively, wellbores and fields are two distinct semantic entities and such query does not make much sense. This information is realized in the mapping component by assigning different uri templates to wellbores and fields (npdv:wellbore/{} and npdv:field/{}, respectively). Observe that, whatever the values in `id` and `fid` in tables `exploration_wellbores` and `fields`, the fact that the URI templates are different guarantee that the individuals produced by evaluating the queries in the mappings will never produce the same URI for an exploration wellbore and a field.
+
+A different scenario, instead, occurs when dealing with individuals for the classes `ExplorationWellbore` and `ShallowWellbore`, since they are built out of the same template `npdv:wellbore/{}`. Since these two classes should be disjoint, according to the ontology, the same URI should never be produced for both. Being the templates the same, this can only be achieved by ensuring that there are no values in common for the columns `id` in tables `exploration_wellbores` and `shallow_wellbores`. VIG ensures guarantees is able to guarantee this property on __D'__, if __D__ displays this property. 
+
+
+ 
