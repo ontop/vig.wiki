@@ -2,9 +2,11 @@
 
 ## How VIG can be used in the context of OBDA Benchmarking.
 
-Under the Semantic Web view of OBDA, OBDA systems take as input an OWL 2 QL ontology (TBox), a database instance over some database schema, and a mapping file that relates queries over the database to assertions in the ontology (ABox).
+Under the Semantic Web view of OBDA, OBDA systems take as input an OWL 2 QL ontology (TBox), a database instance over some database schema, and a mapping file that relates queries over the database to assertions in the ontology (ABox). 
 
-We report a piece for each component of the input taken from the NPD Benchmark.
+Bencharks for OBDA systems should ideally give means to perform scalability analyses w.r.t. each of these measures of the input. The NPD benchmark allows for scalability analyses w.r.t. the size of the data component by using VIG to scale a data instance produced starting from real-world data available in the NPD FactPages.
+
+We here show how VIG is adopted in the NPD benchmark, however one has to keep in mind that VIG is a general approach that can be applied in all those contexts where an initial data instance and an OBDA mapping file are available. 
 
 ### NPD Ontology
 
@@ -45,13 +47,7 @@ Source: SELECT id, name FROM exploration_wellbores
 Target: npdv:wellbore/{id} npdv:explorationWellboreForField npdv:field/{fid}.
 Source: SELECT id, fname FROM exploration_wellbores JOIN fields
 ~~~
-VIG can be used to produce data in all those settings where a source data instance, a relational schema, and a mappings file relating queries over the source instance to elements in an ontology are available. In the NPD benchmark, the source data instance derives from real-world data available at NPD FactPages, and the relational schema, mappings
 
-The NPD benchmark provides a source real-world data instance, a database schema for the instance, and a mappings file relating the elements in the ontology to queries over the data instance. VIG is used to scale the source instance so as to provide the benchmark with the ability of performing scalability analyses w.r.t. data of increasing size. 
+## Similarity Measures
 
-### Extract from the NPD Ontology
-
-
-### Extract from the NPD Mappings
-
-  
+### Data Level
