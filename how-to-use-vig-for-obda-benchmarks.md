@@ -1,7 +1,5 @@
 *** Attention: Work In Progress. ***
 
-## How VIG can be used in the context of OBDA Benchmarking.
-
 Under the Semantic Web view of OBDA, OBDA systems take as input an OWL 2 QL ontology (TBox), a database instance over some database schema, and a mapping file that relates queries over the database to assertions in the ontology (ABox). 
 
 Bencharks for OBDA systems should ideally give means to perform scalability analyses w.r.t. each of these measures of the input. The NPD benchmark allows for scalability analyses w.r.t. the size of the data component by using VIG to scale a data instance produced starting from real-world data available in the NPD FactPages.
