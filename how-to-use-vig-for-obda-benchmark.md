@@ -50,4 +50,26 @@ Source: SELECT id, fname FROM exploration_wellbores JOIN fields
 
 ## Similarity Measures
 
-### Data Level
+### Schema Dependencies
+
+The data produced by VIG will satisfy the schema dependencies (primary and foreign keys) of the source database instance. VIG supports multi-attribute primary keys, but it does not currently support multi-attribute foreign keys.
+
+### Column-based Duplicates and NULL Ratios. 
+
+They respectively measure the ratio of duplicates and of nulls in a given column, and are common parameters for the cost estimation performed by query planners in databases. By default, VIG maintains them
+in the generated database to preserve the cost of joining columns in a key-foreign key relationship (e.g.,
+the join from the last mapping assertion in the mappings for NPD).
+
+This default behavior, however, is not applied with fixed-domain columns, which are columns whose content
+does not depend on the size of the database instance. The column state in the table exploration_wellbores is fixed-domain, because it partitions the elements of id into a fixed number of classes 2. Fixed-domain columns can be manually specified, or are automatically detected by VIG through mappings analysis. The analysis searchs for those non-join queries in the mappings having a filter of the form
+
+~~~
+WHERE colName='label'
+~~~
+
+and marks these columns as fixed domain. Notice that the automatic analysis performed by VIG captures common cases of fixed-domain columns, as the column 'state' in table 'exploration_table' discussed above. 
+
+To generate values for a fixed-domain column, VIG reuses the values found in D so as
+to prevent empty answers for the SQL queries in the mappings. For instance, a value
+‘suspended’ must be generated for the column state in order to produce objects
+for the class SuspendedWellbore. 
