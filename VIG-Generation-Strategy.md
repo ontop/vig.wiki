@@ -60,10 +60,10 @@ This default behavior, however, is not applied with fixed-domain columns, which 
 does not depend on the size of the database instance. For instance, the column `state` in the table `exploration_wellbores` is fixed-domain, because it partitions the elements of id into a fixed number of classes 2. Fixed-domain columns can be manually specified, or are automatically detected by VIG through mappings analysis. The analysis search for queries in the mappings of the form
 
 ~~~
-SELECT col1, ..., coln FROM TABLE WHERE colName='label'
+SELECT col1, ..., coln FROM TABLE WHERE colName1='label1', ..., colNameN='labelN'
 ~~~
 
-and marks the column `colName` as fixed domain. Notice that the automatic analysis performed by VIG captures common cases of fixed-domain columns, as the column `state` in table `exploration_table` discussed above. 
+and marks the columns `colName1, ..., colNameN` as fixed domain. Notice that the automatic analysis performed by VIG captures common cases of fixed-domain columns, as the column `state` in table `exploration_table` discussed above. 
 
 To generate values for a fixed-domain column, VIG reuses the values found in the original data instance so as
 to prevent empty answers for the SQL queries in the mappings. For instance, a value `suspended` must be generated for the column `state` in order to produce objects for the class `SuspendedWellbore`. 
