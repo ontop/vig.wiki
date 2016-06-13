@@ -75,7 +75,7 @@ By analyzing the mapping file it is possible to deduce what columns can possibly
 Consider the following SPARQL query:
 
 ~~~
-SELECT ?s WHERE {?s a npdv:ExplorationWellbore; a Field}
+SELECT ?s WHERE {?s a npdv:ExplorationWellbore; a npdv:Field}
 ~~~
 
 Intuitively, wellbores and fields are two distinct semantic entities and such query does not make much sense. This information is realized in the mapping component by assigning different uri templates to wellbores and fields (npdv:wellbore/{} and npdv:field/{}, respectively). Observe that, whatever the values in `id` and `fid` in tables `exploration_wellbores` and `fields`, the fact that the URI templates are different guarantee that the individuals produced by evaluating the queries in the mappings will never produce the same URI for an exploration wellbore and a field.
