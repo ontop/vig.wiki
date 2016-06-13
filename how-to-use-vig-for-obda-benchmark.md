@@ -64,7 +64,7 @@ This default behavior, however, is not applied with fixed-domain columns, which 
 does not depend on the size of the database instance. The column state in the table exploration_wellbores is fixed-domain, because it partitions the elements of id into a fixed number of classes 2. Fixed-domain columns can be manually specified, or are automatically detected by VIG through mappings analysis. The analysis searchs for those non-join queries in the mappings having a filter of the form
 
 ~~~
-SELECT FROM TABLE WHERE colName='label'
+SELECT col1, ..., coln FROM TABLE WHERE colName='label'
 ~~~
 
 and marks these columns as fixed domain. Notice that the automatic analysis performed by VIG captures common cases of fixed-domain columns, as the column 'state' in table 'exploration_table' discussed above. 
