@@ -76,6 +76,7 @@ For this section, consider the following fragment of the source data instance __
 
 | fields |
 | ------------- | ------------- |
+| fid  | ...  |
 | 1  | ...  |
 | 2  | ...  |
 | 3  | ...  |
