@@ -5,10 +5,10 @@ We here explain how VIG scales up an initial data instance through an example ba
 ### NPD Ontology
 
 ~~~
-ShallowWellbore rdfs:subClassOf Wellbore
-SuspendedWellbore rdfs:subClassOf Wellbore
-ExplorationWellbore rdfs:subClassOf Wellbore
-ExplorationWellbore owl:disjointWith ShallowWellbore
+npdv:ShallowWellbore rdfs:subClassOf npdv:Wellbore
+npdv:SuspendedWellbore rdfs:subClassOf npdv:Wellbore
+npdv:ExplorationWellbore rdfs:subClassOf npdv:Wellbore
+npdv:ExplorationWellbore owl:disjointWith npdv:ShallowWellbore
 ~~~
 
 ### NPD Mappings
@@ -17,7 +17,7 @@ ExplorationWellbore owl:disjointWith ShallowWellbore
 Target: npdv:wellbore/{id} a npdv:SuspendedWellbore. 
 Source: SELECT id FROM shallow_wellbores
 
-Target: npdv:wellbore/{id} a npdb:ExplorationWellbore.
+Target: npdv:wellbore/{id} a npdv:ExplorationWellbore.
 Source: SELECT id FROM exploration_wellbores
 
 Target: npdv:wellbore/{id} a SuspendedWellbore.
