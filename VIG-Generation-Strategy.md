@@ -116,7 +116,7 @@ Intuitively, wellbores and fields are two distinct semantic objects and such que
 | npdv:wellbore/1 | a | npdv:ExplorationWellbore |  
 | npdv:field/1 | a | npdv:Field |
 | npdv:wellbore/3 | a | npdv:ExplorationWellbore |
-| npdv:wellbore/3 | a | npdv:Field |
+| npdv:field/3 | a | npdv:Field |
 | ... | ... | ... |
 
 Observe that no object is shared between the classes **npdv:ExplorationWellbore** and **Field**. 
