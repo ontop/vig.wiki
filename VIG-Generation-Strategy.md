@@ -78,11 +78,11 @@ For this section, consider the following fragment of the source data instance __
 | ------------- | ------------- |
 | fid  | a  |
 | 1  | b  |
-| 2  | \.\.\.  |
-| 3  | \.\.\.  |
-| .  | \.\.\.  |
-| .  | \.\.\.  |
-| .  | \.\.\. |
+| 2  | c  |
+| 3  | d  |
+| .  | f  |
+| .  | f  |
+| .  | f |
 
 By analyzing the mapping file it is possible to deduce what columns can possibly be joined over the database instance. VIG does this by finding mappings constructing individuals out of the same template. We show the concept through an example. 
 
