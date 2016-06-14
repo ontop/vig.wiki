@@ -76,12 +76,32 @@ For this section, consider the following fragment of the source data instance __
 
 | fields.fid | ... |
 | ------ | --- |
-| 1      | b  |
-| 2      | c  |
-| 3      | d  |
-| .      | f  |
-| .      | f  |
-| .      | f  |
+| 1      | ...  |
+| 2      | ...  |
+| 3      | ...  |
+| .      | ...  |
+| .      | ...  |
+| .      | ...  |
+
+| exploration_wellbores.id | ... |
+| ------ | --- |
+| 1      | ...  |
+| 3      | ...  |
+| 5      | ...  |
+| .      | ...  |
+| .      | ...  |
+| .      | ...  |
+
+
+| shallow_wellbores.id | ... |
+| ------ | --- |
+| 2      | ...  |
+| 4      | ...  |
+| 6      | ...  |
+| .      | ...  |
+| .      | ...  |
+| .      | ...  |
+
 
 By analyzing the mapping file it is possible to deduce what columns can possibly be joined over the database instance. VIG does this by finding mappings constructing individuals out of the same template. We show the concept through an example. 
 
