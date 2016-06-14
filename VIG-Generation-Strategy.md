@@ -2,7 +2,7 @@
 
 We here explain how VIG scales up an initial data instance through an example based on the NPD benchmark. The example is constructed upon the following components:
 
-### NPD Ontology
+#### NPD Ontology
 
 ~~~
 npdv:ShallowWellbore rdfs:subClassOf npdv:Wellbore
