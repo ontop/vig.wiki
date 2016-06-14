@@ -69,6 +69,11 @@ To generate values for a fixed-domain column, VIG reuses the values found in the
 to prevent empty answers for the SQL queries in the mappings. For instance, a value `suspended` must be generated for the column `state` in order to produce objects for the class `SuspendedWellbore`.
 
 In case the automatic analysis deliver columns that one wants not to be fixed-domain, then one can manually configure VIG to enforce these columns not to be recognized as fixed through the `non-fixed` parameter in the configuration file. However, notice that this will likely cause the SQL query in the mapping which caused the detection of the fixed column to deliver empty results.
+
+#### Data Distribution
+
+VIG generates values in columns according to a _uniform distribution_, that is, values
+in columns have all the same probability of being repeated. Replication of the distributions from **D** is currently under study to be included next releases of VIG.
  
 ### Joinable Columns Analysis
 
