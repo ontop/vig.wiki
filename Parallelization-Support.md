@@ -9,7 +9,7 @@ VIG provides a command line parameter that restricts the data to be generated to
 Assume you have 10 machines available, and you want to generate 10 tables (table1, ..., table10). Then you can install a copy of VIG in each machine, and launch for the machine n the following command:
 
 ~~~
-java -jar vig-version.jar --tables=table10
+java -jar vig-version.jar --tables=tablen
 ~~~
 
 The produced csv files can then be imported in the target RDBMS in the usual way.
