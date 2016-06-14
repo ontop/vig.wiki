@@ -4,7 +4,7 @@ We here report the generation times that we encountered for producing data for t
 
 * **Machine:** HP Proliant Server, 24 Intel(R) Xeon(R) X5690@3.47GHz CPUs
 * **Number of Threads:** Single Thread
-* **RAM allowed to VIG:** 8 Gb
+* **RAM allowed to VIG:** 8G
 
 ### Results
 
