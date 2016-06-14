@@ -109,7 +109,7 @@ By analyzing the mapping file it is possible to deduce what columns can possibly
 SELECT ?s WHERE {?s a npdv:ExplorationWellbore; a npdv:Field}
 ~~~
 
-Intuitively, wellbores and fields are two distinct semantic objects and such query should always return empty results. However, observe that there are common values between elements in `exploration_wellbores.id` and `fields.fid` in the considered data instance **D**. Therefore, an SQL join between the two columns is non-empty. In a canonical OBDA translation for the considered SPARQL query, the join for these two columns is prevented by  by the fact that different uri templates are assigned to wellbores and fields (npdv:wellbore/{} and npdv:field/{}, respectively). In fact, by materializing the triples produced by the mappings to **D**, one would obtain the triples
+Intuitively, wellbores and fields are two distinct semantic objects and such query should always return empty results. However, observe that there are common values between elements in `exploration_wellbores.id` and `fields.fid` in the considered data instance **D**. Therefore, an SQL join between the two columns is non-empty. In a canonical OBDA translation for the considered SPARQL query, the join for these two columns is prevented by  by the fact that different uri templates are assigned to wellbores and fields (npdv:wellbore/{} and npdv:field/{}, respectively). In fact, by materializing the triples produced by the mappings and **D**, one would obtain the triples
 
 | ?s | ?p | ?o |
 | --- | --- | --- |
