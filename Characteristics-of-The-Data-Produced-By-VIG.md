@@ -73,7 +73,7 @@ In case the automatic analysis deliver columns that one wants not to be fixed-do
 #### Data Distribution
 
 VIG generates values in columns according to a _uniform distribution_, that is, values
-in columns have all the same probability of being repeated. Replication of the distributions from **D** is currently under study for being included next releases of VIG.
+in columns have all the same probability of being repeated. Replication of the distributions from **D** is currently under study for being included in next releases of VIG.
  
 ### Joinable Columns Analysis
 
