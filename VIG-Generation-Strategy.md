@@ -2,7 +2,7 @@
 
 We here explain how VIG scales up an initial data instance through an example based on the NPD benchmark. The example is constructed upon the following components:
 
-#### NPD Ontology
+### NPD Ontology
 
 ~~~
 npdv:ShallowWellbore rdfs:subClassOf npdv:Wellbore
@@ -123,7 +123,7 @@ Observe that no object is shared between the classes **npdv:ExplorationWellbore*
 
 A different scenario, instead, occurs when dealing with individuals for the classes **npdv:ExplorationWellbore** and **npdv:ShallowWellbore**, since they are built out of the same template `npdv:wellbore/{}`. Since these two classes should be disjoint, according to the axiom `ExplorationWellbore owl:disjointWith ShallowWellbore` in the NPD ontology, the same uri should never be produced for both. Being the templates the same, this can only be achieved by ensuring that there are no values in common for the columns `exploration_wellbores.id` and `shallow_wellbores.id`. Observe that this is indeed the case in the considered instance **D**, since `exploration_wellbores.id` contains only odd numbers, as opposed to `shallow_wellbores.id` which contains even numbers. VIG is able to guarantee the disjointness on a scaled instance __D'__ of __D__. This is done by retrieving all sets of columns that could be possibly joined (i.e., by looking for those columns that occur in the same position of the same URI template), and by evaluating the selectivities of such joins on __D__ so as to reproduce them in __D'__. The next example gives an intuition of the mechanism:
 
-### Example
+#### Example
 
 Consider the template `npdv:wellbore/{}` appearing in the mapping. The template has a single position/placeholder, which in the mapping is filled by the following set of columns:
 
@@ -137,6 +137,6 @@ SELECT DISTINCT(exploration_wellbore.id) FROM exploration_wellbore JOIN shallow_
 
 Such query returns 0 results when evaluated over **D**. VIG collects this statistics as a characteristic that should displayed by the data to be generated. In other words, VIG will generate data a scaled instance **D'** so that the same query, when evaluated over **D'**, will return 0 results as well. Observe that this is enough to guarantee that the disjointness between the classes **npdv:ShallowWellbore** and **npdv:ExplorationWellbore** is maintained for the instance **D'** and the considered set of mappings.
 
-### Current Limitations
+#### Current Limitations
 
 Currently, the mentioned analysis is carried on only on mappings whose source part consist of a single table. Observe that VIG is able to reproduce disjointness at the column level, but not at the tuple level. This means that disjointness constraints in the ontology over classes whose individuals are built out of the values in a tuple, rather than in a single column as in our example, is not guaranteed.
