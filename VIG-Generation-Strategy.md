@@ -109,7 +109,7 @@ By analyzing the mapping file it is possible to deduce what columns can possibly
 SELECT ?s WHERE {?s a npdv:ExplorationWellbore; a npdv:Field}
 ~~~
 
-Intuitively, wellbores and fields are two distinct semantic objects and such query should always return empty results. However, observe that there are common values between elements in `exploration_wellbores.id` and `fields.fid` in the considered data instance **D**. However, this does not cause a problem since the disjointness information is realized in the mapping component by assigning different uri templates to wellbores and fields (npdv:wellbore/{} and npdv:field/{}, respectively). Therefore, by materializing the triples produced by the mappings to **D**, one would obtain the triples
+Intuitively, wellbores and fields are two distinct semantic objects and such query should always return empty results. However, observe that there are common values between elements in `exploration_wellbores.id` and `fields.fid` in the considered data instance **D**. Therefore, an SQL join between the two columns is non-empty. In a canonical OBDA translation for the considered SPARQL query, the join for these two columns is prevented by  by the fact that different uri templates are assigned to wellbores and fields (npdv:wellbore/{} and npdv:field/{}, respectively). In fact, by materializing the triples produced by the mappings to **D**, one would obtain the triples
 
 | ?s | ?p | ?o |
 | --- | --- | --- |
@@ -119,9 +119,20 @@ Intuitively, wellbores and fields are two distinct semantic objects and such que
 | npdv:wellbore/3 | a | npdv:Field |
 | ... | ... | ... |
 
-Observe that, whatever the values in `id` and `fid` in tables `exploration_wellbores` and `fields`, the fact that the URI templates are different guarantee that the individuals produced by evaluating the queries in the mappings will never produce the same URI for an exploration wellbore and a field. Therefore, for every database instance, the classes `npdv:ExplorationWellbore` and `npdv:Field` will always remain disjoint.
+Observe that no object is shared between the classes **npdv:ExplorationWellbore** and **Field**. 
 
-A different scenario, instead, occurs when dealing with individuals for the classes `ExplorationWellbore` and `ShallowWellbore`, since they are built out of the same template `npdv:wellbore/{}`. Since these two classes should be disjoint, according to the axiom `ExplorationWellbore owl:disjointWith ShallowWellbore` in the NPD ontology, the same URI should never be produced for both. Being the templates the same, this can only be achieved by ensuring that there are no values in common for the columns `id` in tables `exploration_wellbores` and `shallow_wellbores`. VIG is able to guarantee this property on __D'__, if __D__ displays this property. This is done by retrieving all sets of columns that could be possibly joined (i.e., by looking for those columns that occur in the same position of the same URI template), and by evaluating the selectivities of such joins on __D__ so as to reproduce them in __D'__. In our example, the join between `exploration_wellbores` and `shallor_wellbores` over the column `id` is empty in __D__, therefore VIG will generate data so that the same join will be empty in __D'__ as well.
+A different scenario, instead, occurs when dealing with individuals for the classes `ExplorationWellbore` and `ShallowWellbore`, since they are built out of the same template `npdv:wellbore/{}`. Since these two classes should be disjoint, according to the axiom `ExplorationWellbore owl:disjointWith ShallowWellbore` in the NPD ontology, the same URI should never be produced for both. Being the templates the same, this can only be achieved by ensuring that there are no values in common for the columns `id` in tables `exploration_wellbores` and `shallow_wellbores`. Observe that this is indeed the case in the considered instance **D**, since `exploration_wellbores.id` contains only odd numbers, as opposed to `shallow_wellbores` which contains even numbers.  VIG is able to guarantee the disjointness on a scaled instance __D'__ of __D__. This is done by retrieving all sets of columns that could be possibly joined (i.e., by looking for those columns that occur in the same position of the same URI template), and by evaluating the selectivities of such joins on __D__ so as to reproduce them in __D'__. 
 
+### Example
 
- 
+Consider the template `npdv:wellbore/{}` appearing in the mapping. The template has a single position/placeholder, which in the mapping is filled by the following set of columns:
+
+`Cc := {exploration_wellbore.id, shallow_wellbore.id}`
+
+Such sets are retrieved for each template appearing in the mapping file. For each of such sets Cc, VIG evaluates the selectivity for all possible joins between columns in Cc. In our example, VIG will evaluate the number of distinct results in the query
+
+~~~
+SELECT DISTINCT(exploration_wellbore.id) FROM exploration_wellbore JOIN shallow_wellbore
+~~~
+
+Such query returns 0 results when evaluated over **D**. VIG will generate data so that the same query, when evaluated over **D'**, will return 0 results as well. Observe that this is enough to guarantee that the disjointness between the classes **npdv:ShallowWellbore** and **npdv:ExplorationWellbore** is maintained for the instance **D'** and the considered set of mappings.
