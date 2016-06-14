@@ -74,8 +74,8 @@ In case the automatic analysis deliver columns that one wants not to be fixed-do
 
 For this section, consider the following fragment of the source data instance __D__:
 
-| fields |
-| -------| -- |
+|   fields    |
+| ------ | -- |
 | fid    | a  |
 | 1      | b  |
 | 2      | c  |
