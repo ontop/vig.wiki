@@ -55,13 +55,13 @@ in the generated database to preserve the cost of joining columns in a key-forei
 the join from the last mapping assertion in the mappings for NPD).
 
 This default behavior, however, is not applied with fixed-domain columns, which are columns whose content
-does not depend on the size of the database instance. For instance, the column `state` in the table `exploration_wellbores` is fixed-domain, because it partitions the elements of `id` into a fixed number of classes (namely, 2). Fixed-domain columns can be manually specified through the `fixed` parameter in the configuration file, or are automatically detected by VIG through mappings analysis. The analysis search in the mappings for SQL queries of the form
+does not depend on the size of the database instance. For instance, the column `state` in the table `exploration_wellbores` is fixed-domain, because it partitions the elements of `id` into a fixed number of classes (namely, 2). Fixed-domain columns can be manually specified through the `fixed` parameter in the configuration file, or are automatically detected by VIG through mappings analysis. The analysis search for mappings of the form
 
 ~~~
 uri-template(a1, ..., an) rdf:type Class <- SELECT a1, ..., an FROM TABLE WHERE b1='label1', ..., bm='labelm' 
 ~~~
 
-and marks the columns `colName1, ..., colNameN` as fixed domain. Notice that the automatic analysis performed by VIG captures common cases of fixed-domain columns, as the column `state` in table `exploration_table` discussed above. 
+and marks the columns `b1, ..., bm` as fixed domain. Notice that the automatic analysis performed by VIG captures common cases of fixed-domain columns, as the column `state` in table `exploration_table` discussed above. 
 
 To generate values for a fixed-domain column, VIG reuses the values found in the original data instance so as
 to prevent empty answers for the SQL queries in the mappings. For instance, a value `suspended` must be generated for the column `state` in order to produce objects for the class `SuspendedWellbore`.
