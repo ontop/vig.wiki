@@ -58,7 +58,7 @@ This default behavior, however, is not applied with fixed-domain columns, which 
 does not depend on the size of the database instance. For instance, the column `state` in the table `exploration_wellbores` is fixed-domain, because it partitions the elements of `id` into a fixed number of classes (namely, 2). Fixed-domain columns can be manually specified through the `fixed` parameter in the configuration file, or are automatically detected by VIG through mappings analysis. The analysis search for mappings of the form
 
 ~~~
-uri-template(a1, ..., an) rdf:type Class <- SELECT a1, ..., an FROM TABLE WHERE b1='label1', ..., bm='labelm' 
+uri-template(a1, ..., an) rdf:type Class <- SELECT a1, ..., an FROM table WHERE b1='label1', ..., bm='labelm' 
 ~~~
 
 and marks the columns `b1, ..., bm` as fixed domain. Notice that the automatic analysis performed by VIG captures common cases of fixed-domain columns, as the column `state` in table `exploration_table` discussed above. 
