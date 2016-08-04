@@ -1,5 +1,5 @@
 # VIG (Virtual Instances Generator) 
-## Current Version: 1.7.0
+## Current Version: 1.8.0
 
 VIG is a data scaler for OBDA benchmarks. It takes as input a relational schema, a source data instance for that schema (currently, the source must be a __mysql__ database), and a scale factor, and produces a scaled data instance that satisfies the schema constraints and that is "similar" to the source instance according to certain ad-hoc similarity measures. The produced data instance is in form of csv files that can be effectively imported into any RDBMS. 
 
@@ -51,13 +51,13 @@ non-fixed table1.col1 table2.col2 etc. # Manually specified non fixed-domain col
 For a complete list of the vig command-line options, please refer to the help utility
 
 ~~~~~~~~
-$ java -jar vig-distribution-1.7.0-jar-with-dependencies.jar --help
+$ java -jar vig-distribution-1.8.0-jar-with-dependencies.jar --help
 ~~~~~~~~
 
 or 
 
 ~~~~~~~~
-$ java -jar vig-distribution-1.7.0-jar-with-dependencies.jar --help-verbose
+$ java -jar vig-distribution-1.8.0-jar-with-dependencies.jar --help-verbose
 ~~~~~~~~
 
 # Example of Build and Execution
@@ -80,7 +80,7 @@ $ mysql --user="username" --host="address" --password="password" npdSource < npd
 
 ~~~~~~~~
 $ cd vig-distribution/target
-$ java -jar vig-distribution-1.7.0-jar-with-dependencies.jar --res=resources --scale=2
+$ java -jar vig-distribution-1.8.0-jar-with-dependencies.jar --res=resources --scale=2
 ~~~~~~~~
 
 ## Coming Soon ...
