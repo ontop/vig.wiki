@@ -42,9 +42,7 @@ pumper-type ODBA                       # DB or OBDA. Since VIG 1.1, OBDA mode IS
                                        # supports fixed-domain columns. 
 fixed table1.col1 table2.col2 etc.     # Manually specified fixed-domain columns
 non-fixed table1.col1 table2.col2 etc. # Manually specified non fixed-domain columns. 
-                                       # Use field_production_yearly.prfNpdidInformationCarrier 
-                                       #     field_production_monthly.prfNpdidInformationCarrier
-                                       # for the NPD benchmark.
+                                       
 ~~~~~~
 ### Command Line Options
 
