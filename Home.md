@@ -44,6 +44,9 @@ fixed table1.col1 table2.col2 etc.     # Manually specified fixed-domain columns
 non-fixed table1.col1 table2.col2 etc. # Manually specified non fixed-domain columns. 
                                        
 ~~~~~~
+
+If the pumper-type is set to OBDA, then the connection parameters must be set **ALSO** in the specified obda-file.
+
 ### Command Line Options
 
 For a complete list of the vig command-line options, please refer to the help utility
