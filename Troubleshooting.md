@@ -52,7 +52,7 @@ Exception in thread "main" java.lang.NullPointerException
 
 If pumper-type is ODBA: The timeout can be caused by missing or wrong information, check that your obda file in the SourceDeclaration  contains the same JDBC connection information as you defined in your configuration file (default one src/main/resources/configuration.conf)  
 
-###  FileNotFoundException address.csv 
+###  FileNotFoundException src/main/resources/csvs/*.csv 
 
 ```
 java.io.FileNotFoundException: src/main/resources/csvs/address.csv (No such file or directory)
