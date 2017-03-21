@@ -1,6 +1,6 @@
 ### Supported Datatypes
 
-[Supported datatypes](supportedDatatypes)
+[Supported datatypes](Supported-Datatypes)
 
 ### Planned (v2.0.0)
 
