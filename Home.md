@@ -84,6 +84,9 @@ $ cd vig-distribution/target
 $ java -jar vig-distribution-1.8.0-jar-with-dependencies.jar --res=resources --scale=2
 ~~~~~~~~
 
+5) The csv files will be generated in the directory vig-distribution/target/src/main/resources/csvs/.
+Check here for [[Troubleshooting]] .
+
 ## Coming Soon ...
 
 For a list of the new features currently under development, refer to [Development](Development) page.
