@@ -1,4 +1,5 @@
-# Troubleshooting
+__TOC__
+
 A list of common issues and possible solutions:
 
 ### NullPointerException
