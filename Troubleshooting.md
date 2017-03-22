@@ -1,6 +1,9 @@
-__TOC__
-
 A list of common issues and possible solutions:
+
+- [NullPointerException](#nullpointerexception)
+- [Connection refused](#connection-refused)
+- [Operation timed out](#operation-timed-out)
+- [FileNotFoundException src/main/resources/csvs/*.csv](#filenotfoundexception-src-main-resources-csvs--csv)
 
 ### NullPointerException
 
